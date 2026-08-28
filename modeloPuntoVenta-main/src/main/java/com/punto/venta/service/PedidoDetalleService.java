@@ -133,4 +133,32 @@ public class PedidoDetalleService {
         detalle.setSubtotal(dto.getSubTotal());
         return detalle;
     }
+
+
+        // PUT
+    public PedidoDetalleDTO actualizar(Integer idPedidoDetalle, PedidoDetalleDTO dto) {
+        PedidoDetalle detalleExistente = pedidoDetalleRepository.findById(idPedidoDetalle)
+                .orElseThrow(() -> new RuntimeException("Detalle de pedido no encontrado"));
+
+        if (dto.getCantidad() != null) detalleExistente.setCantidad(dto.getCantidad());
+        if (dto.getPrecioUnitario() != null) detalleExistente.setPrecioUnitario(dto.getPrecioUnitario());
+        if (dto.getSubTotal() != null) detalleExistente.setSubtotal(dto.getSubTotal());
+        return convertToDTO(pedidoDetalleRepository.save(detalleExistente));
+    }
+
+    //  anular
+    public PedidoDetalleDTO anular(Integer idPedidoDetalle) {
+        PedidoDetalle detalleExistente = pedidoDetalleRepository.findById(idPedidoDetalle)
+                .orElseThrow(() -> new RuntimeException("Detalle de pedido no encontrado"));
+        detalleExistente.setEstado(false);
+        return convertToDTO(pedidoDetalleRepository.save(detalleExistente));
+    }
+
+    // DELETE
+    public void eliminar(Integer idPedidoDetalle) {
+        if (!pedidoDetalleRepository.existsById(idPedidoDetalle)) {
+            throw new RuntimeException("Detalle de pedido no encontrado");
+        }
+        pedidoDetalleRepository.deleteById(idPedidoDetalle);
+    }
 }

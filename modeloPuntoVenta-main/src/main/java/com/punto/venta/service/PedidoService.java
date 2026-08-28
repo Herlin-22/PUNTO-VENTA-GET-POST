@@ -122,5 +122,36 @@ public class PedidoService {
         pedido.setTotal(dto.getTotal());
         pedido.setEstadoPedido(dto.getEstadoPedido() != null ? dto.getEstadoPedido() : false);
         return pedido;
+
+
+11
+
+
+    // PUT
+    public PedidoDTO actualizar(Integer idPedido, PedidoDTO dto) {
+        Pedido pedidoExistente = pedidoRepository.findById(idPedido)
+                .orElseThrow(() -> new RuntimeException("Pedido no encontrado"));
+
+        if (dto.getFechaPedido() != null) pedidoExistente.setFechaPedido(dto.getFechaPedido());
+        if (dto.getTotal() != null) pedidoExistente.setTotal(dto.getTotal());
+        if (dto.getEstadoPedido() != null) pedidoExistente.setEstadoPedido(dto.getEstadoPedido());
+        return convertToDTO(pedidoRepository.save(pedidoExistente));
     }
+
+    // anular
+    public PedidoDTO anular(Integer idPedido) {
+        Pedido pedidoExistente = pedidoRepository.findById(idPedido)
+                .orElseThrow(() -> new RuntimeException("Pedido no encontrado"));
+        pedidoExistente.setEstado(false);
+        return convertToDTO(pedidoRepository.save(pedidoExistente));
+    }
+
+    // Delete
+    public void eliminar(Integer idPedido) {
+        if (!pedidoRepository.existsById(idPedido)) {
+            throw new RuntimeException("Pedido no encontrado");
+        }
+        pedidoRepository.deleteById(idPedido);
+    }}
 }
+

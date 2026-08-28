@@ -130,4 +130,44 @@ public class ProductoService {
         producto.setEstado(true);
         return producto;
     }
+        private final ProductoRepository productoRepository;
+    private final CategoriaRepository categoriaRepository; // AGREGAR
+
+    public ProductoService(ProductoRepository productoRepository, CategoriaRepository categoriaRepository) {
+        this.productoRepository = productoRepository;
+        this.categoriaRepository = categoriaRepository; // AGREGAR
+    }
+
+        // PUT
+    public ProductoDTO actualizar(Integer idProducto, ProductoDTO dto) {
+        Producto productoExistente = productoRepository.findById(idProducto)
+                .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+
+        if (dto.getNombre() != null) productoExistente.setNombre(dto.getNombre());
+        if (dto.getDescripcion() != null) productoExistente.setDescripcion(dto.getDescripcion());
+        if (dto.getPrecio() != null) productoExistente.setPrecio(dto.getPrecio());
+        if (dto.getStock() != null) productoExistente.setStock(dto.getStock());
+        if (dto.getIdCategoria() != null) {
+            Categoria categoria = categoriaRepository.findById(dto.getIdCategoria())
+                    .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
+            productoExistente.setIdCategoria(categoria);
+        }
+        return convertToDTO(productoRepository.save(productoExistente));
+    }
+
+    //  anular
+    public ProductoDTO anular(Integer idProducto) {
+        Producto productoExistente = productoRepository.findById(idProducto)
+                .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+        productoExistente.setEstado(false);
+        return convertToDTO(productoRepository.save(productoExistente));
+    }
+
+    // DELETE
+    public void eliminar(Integer idProducto) {
+        if (!productoRepository.existsById(idProducto)) {
+            throw new RuntimeException("Producto no encontrado");
+        }
+        productoRepository.deleteById(idProducto);
+    }
 }

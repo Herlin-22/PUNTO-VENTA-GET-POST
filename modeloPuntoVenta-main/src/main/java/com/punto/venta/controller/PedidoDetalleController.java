@@ -82,4 +82,38 @@ public class PedidoDetalleController {
                     .body(new MessageResponse("Error: " + e.getMessage()));
         }
     }
+
+        @PutMapping("/{idPedidoDetalle}")
+    public ResponseEntity<MessageResponse> actualizarDetalle(@PathVariable Integer idPedidoDetalle,
+            @RequestBody PedidoDetalleDTO pedidoDetalleDTO) {
+        try {
+            pedidoDetalleService.actualizar(idPedidoDetalle, pedidoDetalleDTO);
+            return ResponseEntity.ok(new MessageResponse("Detalle de pedido actualizado con éxito"));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new MessageResponse("Error al actualizar el detalle de pedido"));
+        }
+    }
+
+    @PutMapping("anular/{idPedidoDetalle}")
+    public ResponseEntity<MessageResponse> anularDetalle(@PathVariable Integer idPedidoDetalle) {
+        try {
+            pedidoDetalleService.anular(idPedidoDetalle);
+            return ResponseEntity.ok(new MessageResponse("Detalle de pedido anulado con éxito"));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new MessageResponse("Error al anular el detalle de pedido"));
+        }
+    }
+
+    @DeleteMapping("/{idPedidoDetalle}")
+    public ResponseEntity<MessageResponse> eliminarDetalle(@PathVariable Integer idPedidoDetalle) {
+        try {
+            pedidoDetalleService.eliminar(idPedidoDetalle);
+            return ResponseEntity.ok(new MessageResponse("Detalle de pedido eliminado con éxito"));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new MessageResponse("Error al eliminar el detalle de pedido"));
+        }
+    }
 }

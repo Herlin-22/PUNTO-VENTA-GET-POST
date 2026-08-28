@@ -93,7 +93,7 @@ public class CategoriaService {
         this.categoriaRepository = categoriaRepository;
     }
 
-    // GET 
+    // GET
     public List<CategoriaDTO> findAll() {
         return categoriaRepository.findAll()
                 .stream()
@@ -125,5 +125,29 @@ public class CategoriaService {
         categoria.setDescripcion(dto.getDescripcion());
         categoria.setEstado(true);
         return categoria;
+    }
+        // PUT
+    public CategoriaDTO modificarCategoria(Integer idCategoria, CategoriaDTO dto) {
+        Categoria categoria = categoriaRepository.findById(idCategoria)
+                .orElseThrow(() -> new RuntimeException("La categoría no existe con id " + idCategoria));
+        if (dto.getNombre() != null) categoria.setNombre(dto.getNombre());
+        if (dto.getDescripcion() != null) categoria.setDescripcion(dto.getDescripcion());
+        return convertToDTO(categoriaRepository.save(categoria));
+    }
+
+    // anular
+    public CategoriaDTO anularCategoria(Integer idCategoria) {
+        Categoria categoria = categoriaRepository.findById(idCategoria)
+                .orElseThrow(() -> new RuntimeException("La categoría no existe con id " + idCategoria));
+        categoria.setEstado(false);
+        return convertToDTO(categoriaRepository.save(categoria));
+    }
+
+    // DELETE
+    public void eliminarCategoria(Integer idCategoria) {
+        if (!categoriaRepository.existsById(idCategoria)) {
+            throw new RuntimeException("La categoría no existe con id " + idCategoria);
+        }
+        categoriaRepository.deleteById(idCategoria);
     }
 }

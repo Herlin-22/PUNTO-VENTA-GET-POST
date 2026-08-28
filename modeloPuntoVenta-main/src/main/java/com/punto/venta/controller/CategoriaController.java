@@ -76,4 +76,37 @@ public class CategoriaController {
                     .body(new MessageResponse("Error: la categoría ya existe"));
         }
     }
+        @PutMapping("/{idCategoria}")
+    public ResponseEntity<MessageResponse> actualizarCategoria(@PathVariable Integer idCategoria,
+            @RequestBody CategoriaDTO categoriaDTO) {
+        try {
+            categoriaService.modificarCategoria(idCategoria, categoriaDTO);
+            return ResponseEntity.ok(new MessageResponse("Categoría actualizada con éxito"));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new MessageResponse("Error al actualizar la categoría"));
+        }
+    }
+
+    @PutMapping("anular/{idCategoria}")
+    public ResponseEntity<MessageResponse> anularCategoria(@PathVariable Integer idCategoria) {
+        try {
+            categoriaService.anularCategoria(idCategoria);
+            return ResponseEntity.ok(new MessageResponse("Categoría anulada con éxito"));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new MessageResponse("Error al anular la categoría"));
+        }
+    }
+
+    @DeleteMapping("/{idCategoria}")
+    public ResponseEntity<MessageResponse> eliminarCategoria(@PathVariable Integer idCategoria) {
+        try {
+            categoriaService.eliminarCategoria(idCategoria);
+            return ResponseEntity.ok(new MessageResponse("Categoría eliminada con éxito"));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new MessageResponse("Error al eliminar la categoría"));
+        }
+    }
 }
